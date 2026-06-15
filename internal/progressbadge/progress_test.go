@@ -1,4 +1,4 @@
-package progress
+package progressbadge
 
 import (
 	"net/http"

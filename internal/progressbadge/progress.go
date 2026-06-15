@@ -1,7 +1,8 @@
-package progress
+package progressbadge
 
 import (
 	"bytes"
+	"embed"
 	"log"
 	"math"
 	"net/http"
@@ -16,6 +17,9 @@ import (
 
 	"github.com/GoogleCloudPlatform/functions-framework-go/functions"
 )
+
+//go:embed progress.html
+var progressTemplateFS embed.FS
 
 // Data ... is the collection of inputs we need to fill our template
 type Data struct {
@@ -120,7 +124,7 @@ func formatPercentLabel(value float64) string {
 
 func init() {
 	fixDir()
-	progressTemplate, progressTemplateErr = template.ParseFiles("progress.html")
+	progressTemplate, progressTemplateErr = template.ParseFS(progressTemplateFS, "progress.html")
 	functions.HTTP("Progress", Progress)
 }
 
