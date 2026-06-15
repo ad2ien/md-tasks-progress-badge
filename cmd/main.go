@@ -1,7 +1,7 @@
 package main
 
 import (
-	"ad2ien/md-tasks-progress-badge/internal/progressbadge"
+	"github.com/ad2ien/md-tasks-progress-badge/internal/progressbadge"
 	"context"
 	"log"
 	"net/http"
@@ -19,7 +19,7 @@ func main() {
 	}
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("/progress/", progressbadge.Progress)
+	mux.HandleFunc("/progress/", progressbadge.ProgressHandler)
 
 	addr := ":" + port
 	server := &http.Server{

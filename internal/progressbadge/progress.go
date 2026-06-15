@@ -6,7 +6,6 @@ import (
 	"log"
 	"math"
 	"net/http"
-	"os"
 	"path"
 	"regexp"
 	"strconv"
@@ -14,8 +13,6 @@ import (
 	"text/template"
 	"time"
 	"unicode/utf8"
-
-	"github.com/GoogleCloudPlatform/functions-framework-go/functions"
 )
 
 //go:embed progress.html
@@ -30,7 +27,6 @@ type Data struct {
 }
 
 const (
-	gcloudFuncSourceDir = "serverless_function_source_code"
 	minPercentage       = 0.0
 	maxPercentage       = 100.0
 	totalBarWidth       = 90.0
@@ -49,11 +45,8 @@ var (
 	progressTemplateErr error
 )
 
-func fixDir() {
-	fileInfo, err := os.Stat(gcloudFuncSourceDir)
-	if err == nil && fileInfo.IsDir() {
-		_ = os.Chdir(gcloudFuncSourceDir)
-	}
+func init() {
+	progressTemplate, progressTemplateErr = template.ParseFS(progressTemplateFS, "progress.html")
 }
 
 func clampPercentage(percentage float64) float64 {
@@ -122,14 +115,8 @@ func formatPercentLabel(value float64) string {
 	return formatNumber(value) + "%"
 }
 
-func init() {
-	fixDir()
-	progressTemplate, progressTemplateErr = template.ParseFS(progressTemplateFS, "progress.html")
-	functions.HTTP("Progress", Progress)
-}
-
-// Progress ... Entrypoint of our Cloud Function
-func Progress(w http.ResponseWriter, r *http.Request) {
+// ProgressHandler ... Entrypoint of our Cloud Function
+func ProgressHandler(w http.ResponseWriter, r *http.Request) {
 	start := time.Now()
 	statusCode := http.StatusOK
 	defer func() {

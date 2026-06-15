@@ -10,14 +10,14 @@ import (
 func executeProgressRequest(path string) *httptest.ResponseRecorder {
 	req := httptest.NewRequest(http.MethodGet, path, nil)
 	rr := httptest.NewRecorder()
-	Progress(rr, req)
+	ProgressHandler(rr, req)
 	return rr
 }
 
 func executeProgressRequestWithMethod(method string, path string) *httptest.ResponseRecorder {
 	req := httptest.NewRequest(method, path, nil)
 	rr := httptest.NewRecorder()
-	Progress(rr, req)
+	ProgressHandler(rr, req)
 	return rr
 }
 

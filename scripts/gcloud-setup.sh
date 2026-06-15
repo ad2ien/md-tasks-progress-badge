@@ -3,6 +3,8 @@ set -euo pipefail
 
 echo "🧩 One-time GCP setup (OIDC/WIF, no JSON keys)"
 
+echo "Activate : \n- Cloud function API\n- Cloud Build API\n- Cloud Run Admin API\n- IAM Service Account Credentials API"
+
 # Prerequisites
 # - docker installed
 # - gcloud configured (gcloud auth login)
@@ -24,7 +26,7 @@ gcloud projects list --filter="projectId=${PROJECT_ID}" --format="value(projectI
 
 gcloud config set project "$PROJECT_ID"
 
-# Create deployer service account:
+Create deployer service account:
 gcloud iam service-accounts create github-deployer \
   --display-name "GitHub deployer for markdown-progress"
 
@@ -35,7 +37,7 @@ echo "Project ID: $PROJECT_ID"
 echo "Project Number: $PROJECT_NUMBER"
 echo "Service Account: $SA"
 
-# Grant deploy permissions on project:
+Grant deploy permissions on project:
 gcloud projects add-iam-policy-binding "$PROJECT_ID" \
   --member="serviceAccount:${SA}" \
   --role="roles/cloudfunctions.developer"
@@ -55,6 +57,12 @@ gcloud projects add-iam-policy-binding "$PROJECT_ID" \
 gcloud projects add-iam-policy-binding "$PROJECT_ID" \
   --member="serviceAccount:${SA}" \
   --role="roles/iam.serviceAccountUser"
+
+gcloud projects add-iam-policy-binding "$PROJECT_ID" \
+  --member="serviceAccount:${SA}" \
+  --role="roles/storage.admin"
+
+exit
 
 
 # Create Workload Identity Pool + Provider
@@ -88,3 +96,6 @@ gcloud iam workload-identity-pools providers describe github-oidc \
 # Service account email
 echo "service account:"
 echo "github-deployer@${PROJECT_ID}.iam.gserviceaccount.com"
+
+gcloud billing accounts list
+echo "Copy account ID and run \ngcloud billing projects link $PROJECT_ID --billing-account=XXX"
