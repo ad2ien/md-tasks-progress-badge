@@ -37,6 +37,11 @@ func MarkdownToPercentage(url string) (int, error) {
 		return 0, fmt.Errorf("failed to read response body: %w", err)
 	}
 
+	return processBuffer(body)
+}
+
+func processBuffer(body []byte) (int, error) {
+
 	lines := strings.Split(string(body), "\n")
 
 	var checked, unchecked int
