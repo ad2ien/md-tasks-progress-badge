@@ -9,6 +9,7 @@ func Serve(port string) *http.Server{
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/progress/", ProgressHandler)
+	mux.HandleFunc("/md-progress", MdProgressHandler)
 
 	addr := ":" + port
 	server := &http.Server{

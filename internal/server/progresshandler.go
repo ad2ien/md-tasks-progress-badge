@@ -5,21 +5,12 @@ import (
 	"math"
 	"net/http"
 	"path"
-	"regexp"
 	"strconv"
 	"strings"
 	"time"
-	"unicode/utf8"
 
 	"github.com/ad2ien/md-tasks-progress-badge/internal/badge-builder"
 )
-
-const (
-	cacheControlValue = "public, max-age=300"
-	maxLabelRunes     = 64
-)
-
-var hexColorPattern = regexp.MustCompile(`^[0-9a-fA-F]{6}$`)
 
 // ProgressHandler handles HTTP requests for progress badges.
 // GET and HEAD methods are supported. The percentage or raw value is taken from the URL path.
@@ -52,39 +43,11 @@ func ProgressHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Read and validate colors if provided.
-	successColor, ok := parseOptionalColor(r.URL.Query().Get("successColor"))
-	if !ok {
+	// Read and validate badge customization parameters.
+	bq, err := parseBadgeQuery(r.URL.Query())
+	if err != nil {
 		statusCode = http.StatusBadRequest
-		http.Error(w, "successColor must be a 6-character hex value", statusCode)
-		return
-	}
-
-	warningColor, ok := parseOptionalColor(r.URL.Query().Get("warningColor"))
-	if !ok {
-		statusCode = http.StatusBadRequest
-		http.Error(w, "warningColor must be a 6-character hex value", statusCode)
-		return
-	}
-
-	dangerColor, ok := parseOptionalColor(r.URL.Query().Get("dangerColor"))
-	if !ok {
-		statusCode = http.StatusBadRequest
-		http.Error(w, "dangerColor must be a 6-character hex value", statusCode)
-		return
-	}
-
-	barColor, ok := parseOptionalColor(r.URL.Query().Get("barColor"))
-	if !ok {
-		statusCode = http.StatusBadRequest
-		http.Error(w, "barColor must be a 6-character hex value", statusCode)
-		return
-	}
-
-	customLabel := r.URL.Query().Get("label")
-	if utf8.RuneCountInString(customLabel) > maxLabelRunes {
-		statusCode = http.StatusBadRequest
-		http.Error(w, "label is too long (max 64 characters)", statusCode)
+		http.Error(w, err.Error(), statusCode)
 		return
 	}
 
@@ -122,11 +85,11 @@ func ProgressHandler(w http.ResponseWriter, r *http.Request) {
 
 	params := progressbadge.ProgressParams{
 		Value:        value,
-		Label:        customLabel,
-		SuccessColor: successColor,
-		WarningColor: warningColor,
-		DangerColor:  dangerColor,
-		BarColor:     barColor,
+		Label:        bq.Label,
+		SuccessColor: bq.SuccessColor,
+		WarningColor: bq.WarningColor,
+		DangerColor:  bq.DangerColor,
+		BarColor:     bq.BarColor,
 		Min:          minPtr,
 		Max:          maxPtr,
 	}
@@ -149,18 +112,4 @@ func ProgressHandler(w http.ResponseWriter, r *http.Request) {
 	_, _ = w.Write(svgBytes)
 }
 
-// parseOptionalColor validates an optional hex color string.
-// If raw is empty, it returns ("", true).
-// If raw is a valid 6-character hex code, it returns the "#"-prefixed lowercase version.
-// Otherwise, it returns ("", false).
-func parseOptionalColor(raw string) (string, bool) {
-	if raw == "" {
-		return "", true
-	}
 
-	if !hexColorPattern.MatchString(raw) {
-		return "", false
-	}
-
-	return "#" + strings.ToLower(raw), true
-}
