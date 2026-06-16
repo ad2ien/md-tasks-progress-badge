@@ -1,4 +1,4 @@
-package progressbadge
+package server
 
 import (
 	"net/http"
@@ -19,34 +19,6 @@ func executeProgressRequestWithMethod(method string, path string) *httptest.Resp
 	rr := httptest.NewRecorder()
 	ProgressHandler(rr, req)
 	return rr
-}
-
-func TestPickColorThresholds(t *testing.T) {
-	if got := pickColor(10, "", "", ""); got != red {
-		t.Fatalf("expected red for low percentage, got %q", got)
-	}
-
-	if got := pickColor(50, "", "", ""); got != yellow {
-		t.Fatalf("expected yellow for medium percentage, got %q", got)
-	}
-
-	if got := pickColor(80, "", "", ""); got != green {
-		t.Fatalf("expected green for high percentage, got %q", got)
-	}
-}
-
-func TestPickColorWithCustomColors(t *testing.T) {
-	if got := pickColor(10, "#00aa00", "#ffcc00", "#aa0000"); got != "#aa0000" {
-		t.Fatalf("expected custom danger color, got %q", got)
-	}
-
-	if got := pickColor(50, "#00aa00", "#ffcc00", "#aa0000"); got != "#ffcc00" {
-		t.Fatalf("expected custom warning color, got %q", got)
-	}
-
-	if got := pickColor(80, "#00aa00", "#ffcc00", "#aa0000"); got != "#00aa00" {
-		t.Fatalf("expected custom success color, got %q", got)
-	}
 }
 
 func TestProgressReturnsSVGForValidInput(t *testing.T) {
@@ -258,5 +230,37 @@ func TestProgressClampsPercentageToRange(t *testing.T) {
 
 	if !strings.Contains(lowBody, `width="0" height="20" fill="#d9534f"`) {
 		t.Fatalf("expected empty width for clamped low percentage, got %q", lowBody)
+	}
+}
+
+func TestParseOptionalColor(t *testing.T) {
+	// Empty string returns empty, ok
+	color, ok := parseOptionalColor("")
+	if color != "" || !ok {
+		t.Fatalf("expected ('', true) for empty input, got (%q, %v)", color, ok)
+	}
+
+	// Valid hex returns with # prefix
+	color, ok = parseOptionalColor("ffcc00")
+	if color != "#ffcc00" || !ok {
+		t.Fatalf("expected ('#ffcc00', true) for valid hex, got (%q, %v)", color, ok)
+	}
+
+	// Uppercase hex is valid
+	color, ok = parseOptionalColor("FFCC00")
+	if color != "#ffcc00" || !ok {
+		t.Fatalf("expected ('#ffcc00', true) for uppercase hex, got (%q, %v)", color, ok)
+	}
+
+	// Invalid hex returns not ok
+	color, ok = parseOptionalColor("xyz")
+	if ok {
+		t.Fatalf("expected not ok for invalid hex, got (%q, %v)", color, ok)
+	}
+
+	// Short hex
+	color, ok = parseOptionalColor("abc")
+	if ok {
+		t.Fatalf("expected not ok for short hex, got (%q, %v)", color, ok)
 	}
 }

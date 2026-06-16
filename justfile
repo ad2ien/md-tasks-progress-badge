@@ -1,5 +1,5 @@
 
-GO := "docker run -it --init --rm -v $(pwd):/app -w /app -p 8080:8080 -v go-cache:/root/go/pkg/mod -v go-build-cache:/root/.cache/go-build golang:1.26.4-bookworm go"
+GO := "docker run -it --init --rm -v $(pwd):/app -w /app -p 1983:1983 -v go-cache:/root/go/pkg/mod -v go-build-cache:/root/.cache/go-build golang:1.26.4-bookworm go"
 
 setup:
 	{{GO}} mod download

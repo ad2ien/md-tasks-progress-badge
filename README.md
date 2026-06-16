@@ -175,7 +175,7 @@ just run
 Try it in a browser:
 
 ```text
-http://localhost:8080/progress/76
+http://localhost:1983/progress/76
 ```
 
 ### Quality checks

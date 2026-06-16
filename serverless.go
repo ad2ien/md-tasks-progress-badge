@@ -5,15 +5,15 @@ import (
 	"os"
 
 	"github.com/GoogleCloudPlatform/functions-framework-go/functions"
-	"github.com/ad2ien/md-tasks-progress-badge/internal/progressbadge"
+	"github.com/ad2ien/md-tasks-progress-badge/internal/server"
 )
 
 const (
 	gcloudFuncSourceDir = "serverless_function_source_code"
 )
-
+// ENtry point for GCP serverless function
 func Progress(w http.ResponseWriter, r *http.Request) {
-	progressbadge.ProgressHandler(w, r)
+	server.ProgressHandler(w, r)
 }
 
 func init() {
