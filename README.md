@@ -1,5 +1,8 @@
 # Markdown tasks progress badge
 
+![Golang](https://img.shields.io/badge/language-Golang-00ADD8?&logo=go&logoColor=white)
+[![Gitmoji](https://img.shields.io/badge/gitmoji-%20😜%20😍-FFDD67.svg?logo=git)](https://gitmoji.dev)
+[![License](https://img.shields.io/badge/📝%20License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![CI](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/ci.yml/badge.svg)](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/ci.yml)
 [![Deploy](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/deploy.yml/badge.svg)](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/deploy.yml)
 [![Smoke Tests](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/smoke.yml/badge.svg)](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/smoke.yml)
@@ -13,7 +16,7 @@ Forked from this repo https://github.com/gepser/markdown-progress
 `md` endpoint takes url encoded markdown url, calculate the percentage based on checked checkboxes and retun a progress badge
 
 ```md
-![progress badge](https://md-badge.ad2ien.dev/progress/md?url=https%3A%2F%2Fgitlab.com%2Fmeteo-fraise%2Finfra%2F-%2Fraw%2Fmain%2Ftodo.md%3Fref_type%3Dheads))
+![progress badge](https://md-badge.ad2ien.dev/progress/md?url=https%3A%2F%2Fraw.githubusercontent.com%2Fad2ien%2Fmd-tasks-progress-badge%2Frefs%2Fheads%2Fmain%2Ftest-todo.md))
 ```
 
 `value` endpoint just take the percentage in the path
@@ -29,7 +32,7 @@ Forked from this repo https://github.com/gepser/markdown-progress
 
 ### Mardown checkbox percentage
 
-![progress badge](https://md-badge.ad2ien.dev/progress/md?url=https%3A%2F%2Fgitlab.com%2Fmeteo-fraise%2Finfra%2F-%2Fraw%2Fmain%2Ftodo.md%3Fref_type%3Dheads)
+![progress badge](https://md-badge.ad2ien.dev/progress/md?url=https%3A%2F%2Fraw.githubusercontent.com%2Fad2ien%2Fmd-tasks-progress-badge%2Frefs%2Fheads%2Fmain%2Ftest-todo.md)
 
 ### Integer percentage
 

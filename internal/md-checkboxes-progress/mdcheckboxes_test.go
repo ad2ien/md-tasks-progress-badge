@@ -23,7 +23,7 @@ func TestProcessBuffer(t *testing.T) {
 }
 
 func TestMarkdownToPercentage(t *testing.T) {
-	url := "https://gitlab.com/meteo-fraise/infra/-/raw/main/todo.md?ref_type=heads"
+	url := "https://raw.githubusercontent.com/ad2ien/md-tasks-progress-badge/refs/heads/main/todo.md"
 
 	expected := 45
 
