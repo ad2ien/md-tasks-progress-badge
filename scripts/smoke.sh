@@ -7,21 +7,11 @@ if [[ -z "${BASE_URL:-}" ]]; then
 fi
 
 BASE_URL="${BASE_URL%/}"
-# Use /progress when variable is unset; keep explicit empty value as-is.
 PROGRESS_PATH="${PROGRESS_PATH-/progress}"
 
-if [[ -n "$PROGRESS_PATH" && "$PROGRESS_PATH" != /* ]]; then
-  PROGRESS_PATH="/${PROGRESS_PATH}"
-fi
-
-progress_url() {
+progress_value_url() {
   local suffix="$1"
-  if [[ -z "$PROGRESS_PATH" ]]; then
-    echo "${BASE_URL}${suffix}"
-    return
-  fi
-
-  echo "${BASE_URL}${PROGRESS_PATH}${suffix}"
+  echo "${BASE_URL}${PROGRESS_PATH}/value${suffix}"
 }
 
 expect_status() {
@@ -76,16 +66,16 @@ expect_body_contains() {
 
 echo "Running smoke tests against ${BASE_URL}"
 
-expect_status "200" "GET" "$(progress_url "/76")"
-expect_header_contains "$(progress_url "/76")" "Content-Type" "image/svg+xml"
-expect_header_contains "$(progress_url "/76")" "Cache-Control" "max-age=300"
-expect_body_contains "$(progress_url "/76")" "76%"
+expect_status "200" "GET" "$(progress_value_url "/76")"
+expect_header_contains "$(progress_value_url "/76")" "Content-Type" "image/svg+xml"
+expect_header_contains "$(progress_value_url "/76")" "Cache-Control" "max-age=300"
+expect_body_contains "$(progress_value_url "/76")" "76%"
 
-expect_status "400" "GET" "$(progress_url "/not-a-number")"
-expect_status "400" "GET" "$(progress_url "/50?successColor=nothex")"
-expect_status "405" "POST" "$(progress_url "/50")"
+expect_status "400" "GET" "$(progress_value_url "/not-a-number")"
+expect_status "400" "GET" "$(progress_value_url "/50?successColor=nothex")"
+expect_status "405" "POST" "$(progress_value_url "/50")"
 
-expect_status "200" "GET" "$(progress_url "/150")"
-expect_body_contains "$(progress_url "/150")" "100%"
+expect_status "200" "GET" "$(progress_value_url "/150")"
+expect_body_contains "$(progress_value_url "/150")" "100%"
 
 echo "Smoke tests passed."

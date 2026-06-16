@@ -10,16 +10,16 @@ Forked from this repo https://github.com/gepser/markdown-progress
 
 ## 🚀 Usage
 
-`md-progress` endpoint takes url encoded markdown url, calculate the percentage based on checked checkboxes and retun a progress badge
+`md` endpoint takes url encoded markdown url, calculate the percentage based on checked checkboxes and retun a progress badge
 
 ```md
-![progress badge](https://md-badge.ad2ien.dev/md-progress?url=https%3A%2F%2Fgitlab.com%2Fmeteo-fraise%2Finfra%2F-%2Fraw%2Fmain%2Ftodo.md%3Fref_type%3Dheads))
+![progress badge](https://md-badge.ad2ien.dev/progress/md?url=https%3A%2F%2Fgitlab.com%2Fmeteo-fraise%2Finfra%2F-%2Fraw%2Fmain%2Ftodo.md%3Fref_type%3Dheads))
 ```
 
-`progress` endpoint just take the percentage in the path
+`value` endpoint just take the percentage in the path
 
 ```md
-![progress badge](https://md-badge.ad2ien.dev/progress/10)
+![progress badge](https://md-badge.ad2ien.dev/progress/value/10)
 ```
 
 ## ✨ Examples
@@ -29,98 +29,98 @@ Forked from this repo https://github.com/gepser/markdown-progress
 
 ### Mardown checkbox percentage
 
-![progress badge](https://md-badge.ad2ien.dev/md-progress?url=https%3A%2F%2Fgitlab.com%2Fmeteo-fraise%2Finfra%2F-%2Fraw%2Fmain%2Ftodo.md%3Fref_type%3Dheads)
+![progress badge](https://md-badge.ad2ien.dev/progress/md?url=https%3A%2F%2Fgitlab.com%2Fmeteo-fraise%2Finfra%2F-%2Fraw%2Fmain%2Ftodo.md%3Fref_type%3Dheads)
 
 ### Integer percentage
 
-![progress badge](https://md-badge.ad2ien.dev/progress/10)
+![progress badge](https://md-badge.ad2ien.dev/progress/value/10)
 
 > [!NOTE]
 >
 > ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/10)
+> ![progress badge](https://md-badge.ad2ien.dev/progress/value/10)
 > ```
 
 ### Float percentage
 
-![progress badge](https://md-badge.ad2ien.dev/progress/76.5)
+![progress badge](https://md-badge.ad2ien.dev/progress/value/76.5)
 
 > [!NOTE]
 >
 > ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/76.5)
+> ![progress badge](https://md-badge.ad2ien.dev/progress/value/76.5)
 > ```
 
 ### Automatic clamping (>100)
 
-![progress badge](https://md-badge.ad2ien.dev/progress/150)
+![progress badge](https://md-badge.ad2ien.dev/progress/value/150)
 
 > [!NOTE]
 >
 > ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/150)
+> ![progress badge](https://md-badge.ad2ien.dev/progress/value/150)
 > ```
 
 ### Automatic clamping (<0)
 
-![progress badge](https://md-badge.ad2ien.dev/progress/-10)
+![progress badge](https://md-badge.ad2ien.dev/progress/value/-10)
 
 > [!NOTE]
 >
 > ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/-10)
+> ![progress badge](https://md-badge.ad2ien.dev/progress/value/-10)
 > ```
 
 ### Custom threshold colors (`dangerColor`, `warningColor`, `successColor`)
 
-![progress badge](https://md-badge.ad2ien.dev/progress/10?dangerColor=800000&warningColor=ff9900&successColor=006600)
-![progress badge](https://md-badge.ad2ien.dev/progress/50?dangerColor=800000&warningColor=ff9900&successColor=006600)
-![progress badge](https://md-badge.ad2ien.dev/progress/75?dangerColor=800000&warningColor=ff9900&successColor=006600)
+![progress badge](https://md-badge.ad2ien.dev/progress/value/10?dangerColor=800000&warningColor=ff9900&successColor=006600)
+![progress badge](https://md-badge.ad2ien.dev/progress/value/50?dangerColor=800000&warningColor=ff9900&successColor=006600)
+![progress badge](https://md-badge.ad2ien.dev/progress/value/75?dangerColor=800000&warningColor=ff9900&successColor=006600)
 
 > [!NOTE]
 >
 > ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/50?dangerColor=800000&warningColor=ff9900&successColor=006600)
+> ![progress badge](https://md-badge.ad2ien.dev/progress/value/50?dangerColor=800000&warningColor=ff9900&successColor=006600)
 > ```
 
 ### Fixed bar color (`barColor`)
 
-![progress badge](https://md-badge.ad2ien.dev/progress/50?barColor=4472C4)
+![progress badge](https://md-badge.ad2ien.dev/progress/value/50?barColor=4472C4)
 
 > [!NOTE]
 >
 > ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/50?barColor=4472C4)
+> ![progress badge](https://md-badge.ad2ien.dev/progress/value/50?barColor=4472C4)
 > ```
 
 ### Data-bar mode (`min` + `max` + `label` + `barColor`)
 
-![progress badge](https://md-badge.ad2ien.dev/progress/186?label=186&min=0&max=241&barColor=4472C4)
+![progress badge](https://md-badge.ad2ien.dev/progress/value/186?label=186&min=0&max=241&barColor=4472C4)
 
 > [!NOTE]
 >
 > ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/186?label=186&min=0&max=241&barColor=4472C4)
+> ![progress badge](https://md-badge.ad2ien.dev/progress/value/186?label=186&min=0&max=241&barColor=4472C4)
 > ```
 
 ### Data-bar mode with default label (raw value)
 
-![progress badge](https://md-badge.ad2ien.dev/progress/50?min=0&max=200)
+![progress badge](https://md-badge.ad2ien.dev/progress/value/50?min=0&max=200)
 
 > [!NOTE]
 >
 > ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/50?min=0&max=200)
+> ![progress badge](https://md-badge.ad2ien.dev/progress/value/50?min=0&max=200)
 > ```
 
 ### Custom text label in percentage mode
 
-![progress badge](https://md-badge.ad2ien.dev/progress/70?label=Sprint%201)
+![progress badge](https://md-badge.ad2ien.dev/progress/value/70?label=Sprint%201)
 
 > [!NOTE]
 >
 > ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/70?label=Sprint%201)
+> ![progress badge](https://md-badge.ad2ien.dev/progress/value/70?label=Sprint%201)
 > ```
 
 ## 📜 API Contract
