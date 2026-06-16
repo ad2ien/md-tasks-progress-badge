@@ -1,119 +1,122 @@
-# Markdown Progress
+# Markdown tasks progress badge
 
-<!-- [![CI](https://github.com/ad2ien/markdown-progress/actions/workflows/ci.yml/badge.svg)](https://github.com/ad2ien/markdown-progress/actions/workflows/ci.yml)
-[![Deploy](https://github.com/ad2ien/markdown-progress/actions/workflows/deploy.yml/badge.svg)](https://github.com/ad2ien/markdown-progress/actions/workflows/deploy.yml)
-[![Smoke Tests](https://github.com/ad2ien/markdown-progress/actions/workflows/smoke.yml/badge.svg)](https://github.com/ad2ien/markdown-progress/actions/workflows/smoke.yml) -->
+[![CI](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/ci.yml/badge.svg)](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/ci.yml)
+[![Deploy](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/deploy.yml/badge.svg)](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/deploy.yml)
+[![Smoke Tests](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/smoke.yml/badge.svg)](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/smoke.yml)
 
-Progress bars for markdown.
+Progress bars badges for markdown
 
-Have you ever wanted to track some progress in your markdown documents?
-Well, I do, and I used `progressed.io` before but it was shut down.
-
-So I decided to recreate it.
+Forked from this repo https://github.com/gepser/markdown-progress
 
 ## 🚀 Usage
 
+`md-progress` endpoint takes url encoded markdown url, calculate the percentage based on checked checkboxes and retun a progress badge
+
 ```md
-![](https://md-badge.ad2ien.dev/progress/10)
+![progress badge](https://md-badge.ad2ien.dev/md-progress?url=https%3A%2F%2Fgitlab.com%2Fmeteo-fraise%2Finfra%2F-%2Fraw%2Fmain%2Ftodo.md%3Fref_type%3Dheads))
 ```
 
-> [!NOTE]
-> I'll try to keep this domain name up as much as possible, so wish me a long life 🙂
+`progress` endpoint just take the percentage in the path
+
+```md
+![progress badge](https://md-badge.ad2ien.dev/progress/10)
+```
 
 ## ✨ Examples
 
 > [!TIP]
 > Every snippet below is ready to paste into GitHub Markdown.
 
-### 1) Integer percentage
+### Integer percentage
 
-![](https://md-badge.ad2ien.dev/progress/10)
-
-> [!NOTE]
->
-> ```md
-> ![](https://md-badge.ad2ien.dev/progress/10)
-> ```
-
-### 2) Float percentage
-
-![](https://md-badge.ad2ien.dev/progress/76.5)
-
-> [!NOTE]
-> ```md
-> ![](https://md-badge.ad2ien.dev/progress/76.5)
-> ```
-
-### 3) Automatic clamping (>100)
-
-![](https://md-badge.ad2ien.dev/progress/150)
+![progress badge](https://md-badge.ad2ien.dev/progress/10)
 
 > [!NOTE]
 >
 > ```md
-> ![](https://md-badge.ad2ien.dev/progress/150)
+> ![progress badge](https://md-badge.ad2ien.dev/progress/10)
 > ```
 
-### 4) Automatic clamping (<0)
+### Float percentage
 
-![](https://md-badge.ad2ien.dev/progress/-10)
+![progress badge](https://md-badge.ad2ien.dev/progress/76.5)
 
 > [!NOTE]
 >
 > ```md
-> ![](https://md-badge.ad2ien.dev/progress/-10)
+> ![progress badge](https://md-badge.ad2ien.dev/progress/76.5)
 > ```
 
-### 5) Custom threshold colors (`dangerColor`, `warningColor`, `successColor`)
+### Automatic clamping (>100)
 
-![](https://md-badge.ad2ien.dev/progress/10?dangerColor=800000&warningColor=ff9900&successColor=006600)
-![](https://md-badge.ad2ien.dev/progress/50?dangerColor=800000&warningColor=ff9900&successColor=006600)
-![](https://md-badge.ad2ien.dev/progress/75?dangerColor=800000&warningColor=ff9900&successColor=006600)
+![progress badge](https://md-badge.ad2ien.dev/progress/150)
 
 > [!NOTE]
 >
 > ```md
-> ![](https://md-badge.ad2ien.dev/progress/50?dangerColor=800000&warningColor=ff9900&successColor=006600)
+> ![progress badge](https://md-badge.ad2ien.dev/progress/150)
 > ```
 
-### 6) Fixed bar color (`barColor`)
+### Automatic clamping (<0)
 
-![](https://md-badge.ad2ien.dev/progress/50?barColor=4472C4)
+![progress badge](https://md-badge.ad2ien.dev/progress/-10)
 
 > [!NOTE]
 >
 > ```md
-> ![](https://md-badge.ad2ien.dev/progress/50?barColor=4472C4)
+> ![progress badge](https://md-badge.ad2ien.dev/progress/-10)
 > ```
 
-### 7) Data-bar mode (`min` + `max` + `label` + `barColor`)
+### Custom threshold colors (`dangerColor`, `warningColor`, `successColor`)
 
-![](https://md-badge.ad2ien.dev/progress/186?label=186&min=0&max=241&barColor=4472C4)
+![progress badge](https://md-badge.ad2ien.dev/progress/10?dangerColor=800000&warningColor=ff9900&successColor=006600)
+![progress badge](https://md-badge.ad2ien.dev/progress/50?dangerColor=800000&warningColor=ff9900&successColor=006600)
+![progress badge](https://md-badge.ad2ien.dev/progress/75?dangerColor=800000&warningColor=ff9900&successColor=006600)
 
 > [!NOTE]
 >
 > ```md
-> ![](https://md-badge.ad2ien.dev/progress/186?label=186&min=0&max=241&barColor=4472C4)
+> ![progress badge](https://md-badge.ad2ien.dev/progress/50?dangerColor=800000&warningColor=ff9900&successColor=006600)
 > ```
 
-### 8) Data-bar mode with default label (raw value)
+### Fixed bar color (`barColor`)
 
-![](https://md-badge.ad2ien.dev/progress/50?min=0&max=200)
+![progress badge](https://md-badge.ad2ien.dev/progress/50?barColor=4472C4)
 
 > [!NOTE]
 >
 > ```md
-> ![](https://md-badge.ad2ien.dev/progress/50?min=0&max=200)
+> ![progress badge](https://md-badge.ad2ien.dev/progress/50?barColor=4472C4)
 > ```
 
-### 9) Custom text label in percentage mode
+### Data-bar mode (`min` + `max` + `label` + `barColor`)
 
-![](https://md-badge.ad2ien.dev/progress/70?label=Sprint%201)
+![progress badge](https://md-badge.ad2ien.dev/progress/186?label=186&min=0&max=241&barColor=4472C4)
 
 > [!NOTE]
 >
 > ```md
-> ![](https://md-badge.ad2ien.dev/progress/70?label=Sprint%201)
+> ![progress badge](https://md-badge.ad2ien.dev/progress/186?label=186&min=0&max=241&barColor=4472C4)
+> ```
+
+### Data-bar mode with default label (raw value)
+
+![progress badge](https://md-badge.ad2ien.dev/progress/50?min=0&max=200)
+
+> [!NOTE]
+>
+> ```md
+> ![progress badge](https://md-badge.ad2ien.dev/progress/50?min=0&max=200)
+> ```
+
+### Custom text label in percentage mode
+
+![progress badge](https://md-badge.ad2ien.dev/progress/70?label=Sprint%201)
+
+> [!NOTE]
+>
+> ```md
+> ![progress badge](https://md-badge.ad2ien.dev/progress/70?label=Sprint%201)
 > ```
 
 ## 📜 API Contract
@@ -125,6 +128,11 @@ So I decided to recreate it.
 
 `percentage` can be an integer or float and is clamped to `0..100`.
 
+- `GET /md-progress?url={url}`
+- `HEAD /md-progress?url={url}`
+
+`url` URL encoded of a markdown file containing checkboxes
+
 ### Query params
 
 - `dangerColor`
@@ -132,6 +140,9 @@ So I decided to recreate it.
 - `successColor`
 - `barColor` (overrides the bar fill color)
 - `label` (custom text inside the bar, max 64 chars)
+
+Only for `/progress/` endpoint:
+
 - `min`
 - `max`
 
@@ -157,12 +168,11 @@ Headers for successful responses:
 
 ### Prerequisites
 
-- `mise` installed
+- `just` installed
 
 ### Setup
 
 ```bash
-mise install
 just setup
 ```
 
