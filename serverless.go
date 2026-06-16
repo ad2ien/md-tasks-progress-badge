@@ -11,9 +11,13 @@ import (
 const (
 	gcloudFuncSourceDir = "serverless_function_source_code"
 )
-// ENtry point for GCP serverless function
+
+// Entry point for GCP serverless function
 func Progress(w http.ResponseWriter, r *http.Request) {
-	server.ProgressHandler(w, r)
+	mux := http.NewServeMux()
+	mux.HandleFunc("/value/", server.ProgressHandler)
+	mux.HandleFunc("/md", server.MdProgressHandler)
+	mux.ServeHTTP(w, r)
 }
 
 func init() {

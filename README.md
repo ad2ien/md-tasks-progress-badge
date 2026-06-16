@@ -27,6 +27,10 @@ Forked from this repo https://github.com/gepser/markdown-progress
 > [!TIP]
 > Every snippet below is ready to paste into GitHub Markdown.
 
+### Mardown checkbox percentage
+
+![progress badge](https://md-badge.ad2ien.dev/md-progress?url=https%3A%2F%2Fgitlab.com%2Fmeteo-fraise%2Finfra%2F-%2Fraw%2Fmain%2Ftodo.md%3Fref_type%3Dheads)
+
 ### Integer percentage
 
 ![progress badge](https://md-badge.ad2ien.dev/progress/10)
@@ -199,7 +203,7 @@ just check
 ### Smoke tests against deployed URL
 
 ```bash
-BASE_URL=https://md-badge.ad2ien.dev just smoke
+just smoke https://md-badge.ad2ien.dev
 ```
 
 The smoke test validates status codes, headers, and basic content contract.

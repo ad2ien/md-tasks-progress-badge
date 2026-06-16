@@ -8,8 +8,8 @@ import (
 func Serve(port string) *http.Server{
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("/progress/", ProgressHandler)
-	mux.HandleFunc("/md-progress", MdProgressHandler)
+	mux.HandleFunc("/value/", ProgressHandler)
+	mux.HandleFunc("/md", MdProgressHandler)
 
 	addr := ":" + port
 	server := &http.Server{
@@ -23,5 +23,6 @@ func Serve(port string) *http.Server{
 			log.Fatalf("server.ListenAndServe: %v\n", err)
 		}
 	}()
+
 	return server
 }
