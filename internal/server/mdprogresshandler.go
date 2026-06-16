@@ -49,20 +49,20 @@ func MdProgressHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Fetch the markdown file and compute the checkbox progress percentage
-	percentage, err := mdprogress.MarkdownToPercentage(markdownURL)
-	if err != nil {
-		statusCode = http.StatusBadGateway
-		log.Printf("failed to fetch or parse markdown from %q: %v", markdownURL, err)
-		http.Error(w, "failed to process markdown file", statusCode)
-		return
-	}
-
 	// Read and validate badge customization parameters.
 	bq, err := parseBadgeQuery(r.URL.Query())
 	if err != nil {
 		statusCode = http.StatusBadRequest
 		http.Error(w, err.Error(), statusCode)
+		return
+	}
+
+	// Fetch the markdown file and compute the checkbox progress percentage
+	percentage, err := mdprogress.MarkdownToPercentage(markdownURL)
+	if err != nil {
+		statusCode = http.StatusInternalServerError
+		log.Printf("failed to fetch or parse markdown from %q: %v", markdownURL, err)
+		http.Error(w, "failed to process markdown file", statusCode)
 		return
 	}
 

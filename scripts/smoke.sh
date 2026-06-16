@@ -2,7 +2,7 @@
 set -euo pipefail
 
 if [[ -z "${BASE_URL:-}" ]]; then
-  echo "BASE_URL is required (example: https://geps.dev)"
+  echo "BASE_URL is required (example: https://md-badge.ad2ien.dev)"
   exit 1
 fi
 

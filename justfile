@@ -21,6 +21,5 @@ tidy:
 
 check: test vet
 
-smoke:
-	@test -n "$(BASE_URL)" || (echo "BASE_URL is required"; exit 1)
-	bash ./scripts/smoke.sh
+smoke url:
+	@BASE_URL={{url}} ./scripts/smoke.sh
