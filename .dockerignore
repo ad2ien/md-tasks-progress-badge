@@ -1,0 +1,25 @@
+# Version control
+.git
+.gitignore
+
+# CI/CD
+.github
+
+# Local development
+justfile
+scripts
+
+# Documentation (not needed at runtime)
+*.md
+LICENSE
+
+# IDE / editor
+.editorconfig
+
+# Test artifacts (tests run during CI, not in the Docker build)
+*.test
+
+# serverless
+serverless.go
+go.mod
+go.sum

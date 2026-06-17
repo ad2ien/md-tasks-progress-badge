@@ -22,4 +22,4 @@ tidy:
 check: test vet
 
 smoke url:
-	@BASE_URL={{url}} ./scripts/smoke.sh
+	@BASE_URL={{url}} PROGRESS_PATH="" ./scripts/smoke.sh

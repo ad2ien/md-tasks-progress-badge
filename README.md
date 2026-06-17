@@ -5,34 +5,33 @@
 [![License](https://img.shields.io/badge/📝%20License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![CI](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/ci.yml/badge.svg)](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/ci.yml)
 [![Deploy](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/deploy.yml/badge.svg)](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/deploy.yml)
+[![Docker](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/docker.yml/badge.svg)](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/docker.yml)
 [![Smoke Tests](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/smoke.yml/badge.svg)](https://github.com/ad2ien/md-tasks-progress-badge/actions/workflows/smoke.yml)
 
-Progress bars badges for markdown
+## 🗺️ Overview
 
-Forked from this repo https://github.com/gepser/markdown-progress
+A Go server app that generates progress bar badges
 
-## 🚀 Usage
+Forked from this repo <https://github.com/gepser/markdown-progress> ⭐
 
 `md` endpoint takes url encoded markdown url, calculate the percentage based on checked checkboxes and retun a progress badge
 
-```md
-![progress badge](https://md-badge.ad2ien.dev/progress/md?url=https%3A%2F%2Fraw.githubusercontent.com%2Fad2ien%2Fmd-tasks-progress-badge%2Frefs%2Fheads%2Fmain%2Ftest-todo.md))
-```
-
 `value` endpoint just take the percentage in the path
 
-```md
-![progress badge](https://md-badge.ad2ien.dev/progress/value/10)
-```
-
-## ✨ Examples
+## 💡 Examples
 
 > [!TIP]
-> Every snippet below is ready to paste into GitHub Markdown.
+> Don't hesitate to host it yourself but every snippet below is ready to paste into GitHub Markdown.
 
-### Mardown checkbox percentage
+### Markdown checkbox percentage
 
 ![progress badge](https://md-badge.ad2ien.dev/progress/md?url=https%3A%2F%2Fraw.githubusercontent.com%2Fad2ien%2Fmd-tasks-progress-badge%2Frefs%2Fheads%2Fmain%2Ftest-todo.md)
+
+> [!NOTE]
+>
+> ```md
+> ![progress badge](https://md-badge.ad2ien.dev/progress/md?url=https%3A%2F%2Fraw.githubusercontent.com%2Fad2ien%2Fmd-tasks-progress-badge%2Frefs%2Fheads%2Fmain%2Ftest-todo.md)
+> ```
 
 ### Integer percentage
 
@@ -173,15 +172,18 @@ Headers for successful responses:
 
 ## 🛠️ Local Development
 
+### Environments
+
+- The entry point for GCP function is `serverless.go` and `cmd/main.go` is not included
+- For docker : `serverless.go` is not included and there's no dependency
+- Locally : use `cmd/main.go` with unused GoogleCloudPlatform function dependency
+
 ### Prerequisites
 
-- `just` installed
+- [Just](https://github.com/casey/just)
+- [Docker](https://www.docker.com)
 
-### Setup
-
-```bash
-just setup
-```
+This is for contained build and run but set up you're environment how you like.
 
 Run locally:
 
@@ -200,28 +202,15 @@ http://localhost:1983/progress/76
 ```bash
 just test
 just vet
-just check
 ```
 
 ### Smoke tests against deployed URL
 
 ```bash
-just smoke https://md-badge.ad2ien.dev
+just smoke http://localhost:1983
 ```
 
 The smoke test validates status codes, headers, and basic content contract.
-
-> [!TIP]
-> If your `BASE_URL` already includes the function path
-> (example: `https://REGION-PROJECT.cloudfunctions.net/progress`),
-> keep `PROGRESS_PATH` empty.
-
-If your `BASE_URL` already includes the function path (for example
-`https://REGION-PROJECT.cloudfunctions.net/progress`), set:
-
-```bash
-BASE_URL=https://REGION-PROJECT.cloudfunctions.net/progress PROGRESS_PATH="" just smoke
-```
 
 ## ☁️ Deploy (Google Cloud)
 
@@ -238,20 +227,33 @@ Deploy as an HTTP function with `Progress` as entrypoint:
 gcloud functions deploy progress --gen2 --runtime go125 --entry-point Progress --trigger-http --allow-unauthenticated --region us-central1
 ```
 
-After deploy, run smoke tests:
-
-```bash
-BASE_URL=https://YOUR_DOMAIN_OR_FUNCTION_URL just smoke
-```
-
 > [!IMPORTANT]
 > This endpoint is intentionally public (`allUsers` invoker) so it can be used
 > directly from markdown image links across repos.
 
+All the details in `./scripts/gcp-setup.sh` and `.github/workflow/deploy.yml`
+
+### 🧩 One-time GCP setup (OIDC/WIF, no JSON keys)
+
+Run setup script : [script/gcp-setup.sh](script/gcp-setup.sh)
+
+## 🐳 Docker image
+
+A docker image is created by the CI
+
+```bash
+docker run -p 1983:1983 ghcr.io/ad2ien/md-tasks-progress-badge:latest
+```
+
+Usage :
+
+- <http://localhost:1983/value/75>
+- <http://localhost:1983/md?url=$ENCODED_MD_URL>
+
 ## 🤖 Automated Deploy (GitHub Actions -> GCP)
 
 This repo includes `.github/workflows/deploy.yml` to deploy automatically on
-push to `master` (and manually via `workflow_dispatch`).
+push to `main` (and manually via `workflow_dispatch`).
 
 ### 🔐 Configure GitHub repository variables
 
@@ -268,22 +270,9 @@ Optional (defaults are already set in workflow):
 - `GCP_RUNTIME` (`go125`)
 - `GCP_ENTRY_POINT` (`Progress`)
 
-### 🧩 One-time GCP setup (OIDC/WIF, no JSON keys)
-
-Run setup script : [script/gcloud-setup.sh](script/gcloud-setup.sh)
-
-## ✅ CI
+## ✅ CI/CD
 
 - `CI` workflow runs `go test` and `go vet` on pushes and PRs.
 - `Smoke Tests` workflow can be run manually (`workflow_dispatch`) with a `base_url` input.
-- `Deploy` workflow deploys to GCP on `master` using OIDC/WIF.
-
-## 📦 Dependency Policy
-
-- Dependabot is enabled for `gomod` and `github-actions` on a weekly schedule.
-- Merge dependency PRs only after CI is green.
-- If a dependency PR fails CI, either patch on top of that branch or close and open a follow-up PR from `master`.
-
-## 🤝 Contributing
-
-See `CONTRIBUTING.md`.
+- `Deploy` workflow deploys to GCP using OIDC/WIF.
+- `docker` build and push docker image to gh registry
