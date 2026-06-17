@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       base_url:
-        description: "Base URL for deployed endpoint (example: https://md-badges.ad2ien.dev)"
+        description: "Base URL for deployed endpoint (example: https://md-badge.ad2ien.dev)"
         required: true
         type: string
 
