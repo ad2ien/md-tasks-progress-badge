@@ -14,6 +14,11 @@ progress_value_url() {
   echo "${BASE_URL}${PROGRESS_PATH}/value${suffix}"
 }
 
+progress_md_url() {
+  local suffix="$1"
+  echo "${BASE_URL}${PROGRESS_PATH}/md?url=${suffix}"
+}
+
 expect_status() {
   local expected="$1"
   local method="$2"
@@ -77,5 +82,10 @@ expect_status "405" "POST" "$(progress_value_url "/50")"
 
 expect_status "200" "GET" "$(progress_value_url "/150")"
 expect_body_contains "$(progress_value_url "/150")" "100%"
+
+# md endpoint
+# TODO change after release
+encoded_md=https%3A%2F%2Fgitlab.com%2Fmeteo-fraise%2Finfra%2F-%2Fraw%2Fmain%2Ftodo.md%3Fref_type%3Dheads
+expect_status "200" "GET" "$(progress_md_url $encoded_md)"
 
 echo "Smoke tests passed."

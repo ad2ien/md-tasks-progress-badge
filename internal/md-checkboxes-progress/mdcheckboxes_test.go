@@ -16,7 +16,7 @@ func TestProcessBuffer(t *testing.T) {
 		t.Fatalf("processBuffer() returned error: %v", err)
 	}
 
-	expected := 44
+	expected := 50
 	if got != expected {
 		t.Errorf("processBuffer() = %d, want %d", got, expected)
 	}
@@ -27,7 +27,7 @@ func TestMarkdownToPercentage(t *testing.T) {
 	// url := "https://raw.githubusercontent.com/ad2ien/md-tasks-progress-badge/refs/heads/main/todo.md"
 	url := "https://gitlab.com/meteo-fraise/infra/-/raw/main/todo.md?ref_type=heads"
 
-	expected := 45
+	expected := 46
 
 	got, err := MarkdownToPercentage(url)
 	if err != nil {

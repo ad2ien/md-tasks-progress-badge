@@ -12,11 +12,11 @@
 
 A Go server app that generates progress bar badges
 
-Forked from this repo <https://github.com/gepser/markdown-progress> ⭐
-
-`md` endpoint takes url encoded markdown url, calculate the percentage based on checked checkboxes and retun a progress badge
+`md` endpoint takes url encoded markdown url, calculate the percentage based on checkboxes `- [ ]` and `- [x]` and return a progress badge
 
 `value` endpoint just take the percentage in the path
+
+Forked from this repo <https://github.com/gepser/markdown-progress> ⭐
 
 ## 💡 Examples
 
@@ -24,6 +24,8 @@ Forked from this repo <https://github.com/gepser/markdown-progress> ⭐
 > Don't hesitate to host it yourself but every snippet below is ready to paste into GitHub Markdown.
 
 ### Markdown checkbox percentage
+
+Markdown example : [test-todo.md](./test-todo.md)
 
 ![progress badge](https://md-badge.ad2ien.dev/progress/md?url=https%3A%2F%2Fraw.githubusercontent.com%2Fad2ien%2Fmd-tasks-progress-badge%2Frefs%2Fheads%2Fmain%2Ftest-todo.md)
 
@@ -51,26 +53,6 @@ Forked from this repo <https://github.com/gepser/markdown-progress> ⭐
 >
 > ```md
 > ![progress badge](https://md-badge.ad2ien.dev/progress/value/76.5)
-> ```
-
-### Automatic clamping (>100)
-
-![progress badge](https://md-badge.ad2ien.dev/progress/value/150)
-
-> [!NOTE]
->
-> ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/value/150)
-> ```
-
-### Automatic clamping (<0)
-
-![progress badge](https://md-badge.ad2ien.dev/progress/value/-10)
-
-> [!NOTE]
->
-> ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/value/-10)
 > ```
 
 ### Custom threshold colors (`dangerColor`, `warningColor`, `successColor`)
