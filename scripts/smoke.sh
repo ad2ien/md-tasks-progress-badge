@@ -84,8 +84,7 @@ expect_status "200" "GET" "$(progress_value_url "/150")"
 expect_body_contains "$(progress_value_url "/150")" "100%"
 
 # md endpoint
-# TODO change after release
-encoded_md=https%3A%2F%2Fgitlab.com%2Fmeteo-fraise%2Finfra%2F-%2Fraw%2Fmain%2Ftodo.md%3Fref_type%3Dheads
+encoded_md=https%3A%2F%2Fraw.githubusercontent.com%2Fad2ien%2Fmd-tasks-progress-badge%2Frefs%2Fheads%2Fmain%2Ftest-todo.md
 expect_status "200" "GET" "$(progress_md_url $encoded_md)"
 
 echo "Smoke tests passed."
