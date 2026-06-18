@@ -26,6 +26,7 @@ func MarkdownToPercentage(url string) (int, error) {
 	if err != nil {
 		return 0, fmt.Errorf("failed to fetch URL: %w", err)
 	}
+	//nolint:errcheck
 	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
@@ -71,6 +72,7 @@ func ResponseSize(url string) (int64, error) {
 	if err != nil {
 		return 0, fmt.Errorf("failed to HEAD URL: %w", err)
 	}
+	//nolint:errcheck
 	resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {

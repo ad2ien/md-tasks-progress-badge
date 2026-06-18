@@ -147,12 +147,13 @@ Forked from this repo <https://github.com/gepser/markdown-progress> ⭐
 - `barColor` (overrides the bar fill color)
 - `label` (custom text inside the bar, max 64 chars)
 
+All color values must be 6-character hex values without `#` (example: `ff9900`).
+
 Only for `/progress/` endpoint:
 
 - `min`
 - `max`
 
-All color values must be 6-character hex values without `#` (example: `ff9900`).
 `min` and `max` must be provided together when used.
 
 ### Response behavior
@@ -200,8 +201,7 @@ http://localhost:1983/progress/76
 ### Quality checks
 
 ```bash
-just test
-just vet
+just check
 ```
 
 ### Smoke tests against deployed URL
