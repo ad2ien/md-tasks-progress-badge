@@ -27,92 +27,92 @@ Forked from this repo <https://github.com/gepser/markdown-progress> ⭐
 
 Markdown example : [test-todo.md](./test-todo.md)
 
-![progress badge](https://md-badge.ad2ien.dev/progress/md?url=https%3A%2F%2Fraw.githubusercontent.com%2Fad2ien%2Fmd-tasks-progress-badge%2Frefs%2Fheads%2Fmain%2Ftest-todo.md)
+![progress badge](https://md-badge.ad2ien.dev/md?url=https%3A%2F%2Fraw.githubusercontent.com%2Fad2ien%2Fmd-tasks-progress-badge%2Frefs%2Fheads%2Fmain%2Ftest-todo.md)
 
 > [!NOTE]
 >
 > ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/md?url=https%3A%2F%2Fraw.githubusercontent.com%2Fad2ien%2Fmd-tasks-progress-badge%2Frefs%2Fheads%2Fmain%2Ftest-todo.md)
+> ![progress badge](https://md-badge.ad2ien.dev/md?url=https%3A%2F%2Fraw.githubusercontent.com%2Fad2ien%2Fmd-tasks-progress-badge%2Frefs%2Fheads%2Fmain%2Ftest-todo.md)
 > ```
 
 ### Integer percentage
 
-![progress badge](https://md-badge.ad2ien.dev/progress/value/10)
+![progress badge](https://md-badge.ad2ien.dev/value/10)
 
 > [!NOTE]
 >
 > ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/value/10)
+> ![progress badge](https://md-badge.ad2ien.dev/value/10)
 > ```
 
 ### Float percentage
 
-![progress badge](https://md-badge.ad2ien.dev/progress/value/76.5)
+![progress badge](https://md-badge.ad2ien.dev/value/76.5)
 
 > [!NOTE]
 >
 > ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/value/76.5)
+> ![progress badge](https://md-badge.ad2ien.dev/value/76.5)
 > ```
 
 ### Custom threshold colors (`dangerColor`, `warningColor`, `successColor`)
 
-![progress badge](https://md-badge.ad2ien.dev/progress/value/10?dangerColor=800000&warningColor=ff9900&successColor=006600)
-![progress badge](https://md-badge.ad2ien.dev/progress/value/50?dangerColor=800000&warningColor=ff9900&successColor=006600)
-![progress badge](https://md-badge.ad2ien.dev/progress/value/75?dangerColor=800000&warningColor=ff9900&successColor=006600)
+![progress badge](https://md-badge.ad2ien.dev/value/10?dangerColor=800000&warningColor=ff9900&successColor=006600)
+![progress badge](https://md-badge.ad2ien.dev/value/50?dangerColor=800000&warningColor=ff9900&successColor=006600)
+![progress badge](https://md-badge.ad2ien.dev/value/75?dangerColor=800000&warningColor=ff9900&successColor=006600)
 
 > [!NOTE]
 >
 > ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/value/50?dangerColor=800000&warningColor=ff9900&successColor=006600)
+> ![progress badge](https://md-badge.ad2ien.dev/value/50?dangerColor=800000&warningColor=ff9900&successColor=006600)
 > ```
 
 ### Fixed bar color (`barColor`)
 
-![progress badge](https://md-badge.ad2ien.dev/progress/value/50?barColor=4472C4)
+![progress badge](https://md-badge.ad2ien.dev/value/50?barColor=4472C4)
 
 > [!NOTE]
 >
 > ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/value/50?barColor=4472C4)
+> ![progress badge](https://md-badge.ad2ien.dev/value/50?barColor=4472C4)
 > ```
 
 ### Data-bar mode (`min` + `max` + `label` + `barColor`)
 
-![progress badge](https://md-badge.ad2ien.dev/progress/value/186?label=186&min=0&max=241&barColor=4472C4)
+![progress badge](https://md-badge.ad2ien.dev/value/186?label=186&min=0&max=241&barColor=4472C4)
 
 > [!NOTE]
 >
 > ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/value/186?label=186&min=0&max=241&barColor=4472C4)
+> ![progress badge](https://md-badge.ad2ien.dev/value/186?label=186&min=0&max=241&barColor=4472C4)
 > ```
 
 ### Data-bar mode with default label (raw value)
 
-![progress badge](https://md-badge.ad2ien.dev/progress/value/50?min=0&max=200)
+![progress badge](https://md-badge.ad2ien.dev/value/50?min=0&max=200)
 
 > [!NOTE]
 >
 > ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/value/50?min=0&max=200)
+> ![progress badge](https://md-badge.ad2ien.dev/value/50?min=0&max=200)
 > ```
 
 ### Custom text label in percentage mode
 
-![progress badge](https://md-badge.ad2ien.dev/progress/value/70?label=Sprint%201)
+![progress badge](https://md-badge.ad2ien.dev/value/70?label=Sprint%201)
 
 > [!NOTE]
 >
 > ```md
-> ![progress badge](https://md-badge.ad2ien.dev/progress/value/70?label=Sprint%201)
+> ![progress badge](https://md-badge.ad2ien.dev/value/70?label=Sprint%201)
 > ```
 
 ## 📜 API Contract
 
 ### Endpoint
 
-- `GET /progress/{percentage}`
-- `HEAD /progress/{percentage}`
+- `GET /{percentage}`
+- `HEAD /{percentage}`
 
 `percentage` can be an integer or float and is clamped to `0..100`.
 
@@ -131,7 +131,7 @@ Markdown example : [test-todo.md](./test-todo.md)
 
 All color values must be 6-character hex values without `#` (example: `ff9900`).
 
-Only for `/progress/` endpoint:
+Only for `/` endpoint:
 
 - `min`
 - `max`
@@ -177,7 +177,7 @@ just run
 Try it in a browser:
 
 ```text
-http://localhost:1983/progress/76
+http://localhost:1983/76
 ```
 
 ### Quality checks
